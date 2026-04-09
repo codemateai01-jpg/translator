@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+dist/
+build/
+.DS_Store
+
+# SECRETS (EXTREMELY IMPORTANT)
+.env
+.env.local
+.env.production
+backend/.env
+frontend/.env
+frontend/.env.production
+
+# Temporary files
+backend/tmp/
+*.log
