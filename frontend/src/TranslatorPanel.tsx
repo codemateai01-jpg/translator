@@ -36,7 +36,8 @@ const TranslatorPanel: FC<TranslatorPanelProps> = ({ role, onExit }) => {
 
   // Persistent Socket Connection
   useEffect(() => {
-    const serverUrl = import.meta.env.VITE_SERVER_URL || 'https://translator-4-fsn0.onrender.com';
+    // FORCE connection to Render to fix production issues
+    const serverUrl = 'https://translator-4-fsn0.onrender.com';
     console.log('Connecting to server:', serverUrl);
     const socket = io(serverUrl);
     socketRef.current = socket;
