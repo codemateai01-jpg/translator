@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Headset, Smartphone } from 'lucide-react';
 import TranslatorPanel from './TranslatorPanel';
 

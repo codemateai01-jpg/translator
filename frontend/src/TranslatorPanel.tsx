@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type FC } from 'react';
 import { Mic, MicOff, User, Volume2, Loader2, Play } from 'lucide-react';
 import { io, Socket } from 'socket.io-client';
 
@@ -14,7 +14,7 @@ interface ChatMessage {
   translatedText: string;
 }
 
-const TranslatorPanel: React.FC<TranslatorPanelProps> = ({ role, onExit }) => {
+const TranslatorPanel: FC<TranslatorPanelProps> = ({ role, onExit }) => {
   // Use session state to handle browser audio block
   const [sessionStarted, setSessionStarted] = useState(false);
   const [sourceLang, setSourceLang] = useState(role === 'agent' ? 'hi-IN' : 'ta-IN');
