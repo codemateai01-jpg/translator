@@ -12,6 +12,17 @@ const SarvamAPI = require('./src/sarvam');
 const app = express();
 const allowedOrigin = process.env.FRONTEND_URL || '*';
 
+// Health check endpoint for diagnostics
+app.get('/health', (req, res) => {
+    res.json({
+        status: 'ok',
+        env: {
+            SARVAM_API_KEY: process.env.SARVAM_API_KEY ? 'Present (Hidden)' : 'MISSING',
+            FRONTEND_URL: process.env.FRONTEND_URL || 'Not Set'
+        }
+    });
+});
+
 app.use(cors({
     origin: allowedOrigin,
     credentials: true

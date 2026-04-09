@@ -47,7 +47,8 @@ class SarvamAPI {
                 input: text,
                 source_language_code: sourceLang,
                 target_language_code: targetLang,
-                speaker_gender: "Male"
+                speaker_gender: "male",
+                model: "mayura:v1"
             }, {
                 headers: getHeaders({ 'Content-Type': 'application/json' })
             });
